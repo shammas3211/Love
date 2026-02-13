@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #fcd5ce; /* Soft pink background */
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Prevent scrolling when button moves */
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.gif {
+    max-width: 300px;
+    height: auto;
+    border-radius: 15px; /* Optional rounded corners */
+    margin-bottom: 20px;
+    /* mix-blend-mode: multiply; Optional: if background isn't perfectly transparent */ 
+}
+
+.question {
+    font-size: 2rem;
+    color: #590d22;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.btn-group {
+    display: flex;
+    gap: 25px;
+    position: relative;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yes-btn {
+    background-color: #ff4d6d;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+.yes-btn:hover {
+    transform: scale(1.1);
+    background-color: #ff2a55;
+}
+
+.no-btn {
+    background-color: white;
+    color: #ff4d6d;
+    border: 2px solid #ff4d6d;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Logic for Absolute Positioning of No Button */
+.no-btn.absolute {
+    position: absolute;
+    /* Initial position will be handled by layout, but once moved it becomes absolute */
+}
+
+.hidden {
+    display: none;
+}
+
+.result-container {
+    text-align: center;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
